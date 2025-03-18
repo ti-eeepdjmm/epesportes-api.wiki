@@ -1,3 +1,7 @@
+Aqui está a **nova modelagem** do banco de dados com as tabelas ajustadas para incluir a **escalação dos times**, a **escolha de time favorito pelos usuários**, **ranking de gols e cartões**, a **tabela de classificação**, a **opção de cadastro como atleta**, **métricas de engajamento da Resenha** e **a data de nascimento dos usuários**.
+
+---
+
 ## **Banco Relacional (PostgreSQL - Supabase)**
 ### **Tabelas principais:**
 
@@ -9,6 +13,7 @@
    - `foto_perfil`
    - `time_favorito_id` (FK → teams, opcional)
    - `is_athlete` (boolean) *(true = atleta, false = usuário comum)*
+   - `data_nascimento` (DATE, opcional)
    - `data_criacao`
 
 2. **teams** (Times)
@@ -151,14 +156,16 @@
 
 ---
 
-O banco suporta:
+Agora, o banco suporta:
 - **Escalação de jogadores para partidas específicas**
 - **Usuários definindo um time favorito**
 - **Opção para usuários se cadastrarem como atletas**
+- **Armazenamento da data de nascimento dos usuários**
 - **Integração entre estatísticas e escalação de partidas**
 - **Armazenamento de estatísticas gerais de cada time na partida de forma separada, melhorando organização e eficiência**
 - **Ranking de jogadores com gols, assistências e cartões**
 - **Tabela de classificação de times, armazenando pontuação e desempenho**
 - **Métricas de engajamento da Resenha, incluindo menções, usuários mais ativos e vídeos mais visualizados**
 
+Se precisar de ajustes ou mais detalhes sobre chaves estrangeiras e índices, só avisar!
 
