@@ -115,9 +115,11 @@
      "conteudo": "Texto do post",
      "midia": ["URL da imagem ou vídeo"],
      "reacoes": {
-       "curtir": ["id_user1", "id_user2"],
-       "aplaudir": ["id_user3"],
-       "gostei": ["id_user4"]
+       "gostei": ["id_user1", "id_user2"],
+       "monstro": ["id_user3"],
+       "joga_muito": ["id_user4"],
+       "golaço": ["id_user5"],
+       "tirou_onda": ["id_user6"]
      },
      "comentarios": [
        {
