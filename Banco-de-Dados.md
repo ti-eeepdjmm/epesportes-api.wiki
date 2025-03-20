@@ -1,184 +1,184 @@
-## **Banco Relacional (PostgreSQL - Supabase)**
-### **Tabelas principais:**
+## **Relational Database (PostgreSQL - Supabase)**
+### **Main Tables:**
 
-1. **users** (Usuários)
+1. **users** (Users)
    - `id` (PK)
-   - `nome`
-   - `email` (único)
-   - `senha` (hash)
-   - `foto_perfil`
-   - `time_favorito_id` (FK → teams, opcional)
-   - `is_athlete` (boolean) *(true = atleta, false = usuário comum)*
-   - `data_nascimento` (DATE, opcional)
-   - `data_criacao`
+   - `name`
+   - `email` (unique)
+   - `password` (hash)
+   - `profile_picture`
+   - `favorite_team_id` (FK → teams, optional)
+   - `is_athlete` (boolean) *(true = athlete, false = regular user)*
+   - `birth_date` (DATE, optional)
+   - `created_at`
 
-2. **teams** (Times)
+2. **teams** (Teams)
    - `id` (PK)
-   - `nome`
+   - `name`
    - `logo`
-   - `criado_em`
+   - `created_at`
 
-3. **players** (Jogadores)
+3. **players** (Players)
    - `id` (PK)
-   - `user_id` (FK → users, opcional) *(se vinculado a um usuário)*
+   - `user_id` (FK → users, optional) *(if linked to a user)*
    - `team_id` (FK → teams)
-   - `posicao`
-   - `numero_camisa`
+   - `position`
+   - `jersey_number`
 
-4. **lineup** (Escalação do Time)
+4. **lineup** (Team Lineup)
    - `id` (PK)
    - `team_id` (FK → teams)
    - `match_id` (FK → matches)
    - `player_id` (FK → players)
-   - `titular` (boolean) *(true = titular, false = reserva)*
+   - `starter` (boolean) *(true = starter, false = substitute)*
 
-5. **games** (Jogos)
+5. **games** (Games)
    - `id` (PK)
-   - `nome`
-   - `descricao`
-   - `regras`
-   - `criado_em`
+   - `name`
+   - `description`
+   - `rules`
+   - `created_at`
 
-6. **matches** (Partidas)
+6. **matches** (Matches)
    - `id` (PK)
    - `game_id` (FK → games)
    - `team1_id` (FK → teams)
    - `team2_id` (FK → teams)
    - `score_team1`
    - `score_team2`
-   - `status` (agendada, em andamento, finalizada)
-   - `data_hora`
+   - `status` (scheduled, ongoing, finished)
+   - `match_date`
 
-7. **match_stats** (Estatísticas das Partidas por Time)
+7. **match_stats** (Match Statistics per Team)
    - `id` (PK)
    - `match_id` (FK → matches)
    - `team_id` (FK → teams)
-   - `gols`
-   - `jogadores_gols` (JSONB) *(lista de jogadores que marcaram e a quantidade de gols)*
-   - `faltas`
-   - `chutes`
-   - `penaltis`
-   - `posse_bola`
+   - `goals`
+   - `players_goals` (JSONB) *(list of players who scored and goal count)*
+   - `fouls`
+   - `shots`
+   - `penalties`
+   - `ball_possession`
 
-8. **rankings** (Ranking de Jogadores)
+8. **rankings** (Player Rankings)
    - `id` (PK)
    - `player_id` (FK → players)
-   - `gols`
-   - `assistencias`
-   - `cartoes_amarelos`
-   - `cartoes_vermelhos`
+   - `goals`
+   - `assists`
+   - `yellow_cards`
+   - `red_cards`
 
-9. **team_standings** (Tabela de Classificação)
+9. **team_standings** (Team Standings)
    - `id` (PK)
    - `team_id` (FK → teams)
-   - `pontos`
-   - `vitorias`
-   - `empates`
-   - `derrotas`
-   - `gols_marcados`
-   - `gols_sofridos`
-   - `saldo_gols`
+   - `points`
+   - `wins`
+   - `draws`
+   - `losses`
+   - `goals_scored`
+   - `goals_conceded`
+   - `goal_difference`
 
-10. **mentions** (Menções nos posts e comentários)
+10. **mentions** (Mentions in Posts and Comments)
    - `id` (PK)
-   - `post_id` (FK → timeline_posts, opcional)
-   - `comment_id` (FK → timeline_posts.comentarios, opcional)
+   - `post_id` (FK → timeline_posts, optional)
+   - `comment_id` (FK → timeline_posts.comments, optional)
    - `mentioned_user_id` (FK → users)
-   - `mentioned_player_id` (FK → players, opcional)
-   - `data_mencao`
+   - `mentioned_player_id` (FK → players, optional)
+   - `mention_date`
 
-11. **engagement_stats** (Métricas de Engajamento)
+11. **engagement_stats** (Engagement Metrics)
    - `id` (PK)
    - `user_id` (FK → users)
-   - `posts_criados`
-   - `comentarios_feitos`
-   - `likes_recebidos`
-   - `visualizacoes_videos`
-   - `data_atualizacao`
+   - `posts_created`
+   - `comments_made`
+   - `likes_received`
+   - `videos_watched`
+   - `updated_at`
 
-12. **user_preferences** (Preferências do Usuário)
+12. **user_preferences** (User Preferences)
    - `id` (PK)
    - `user_id` (FK → users)
-   - `tema_escuro` (boolean)
-   - `notificacoes_ativas` (boolean)
+   - `dark_mode` (boolean)
+   - `notifications_enabled` (boolean)
 
 ---
 
-## **Banco NoSQL (MongoDB)**
-### **Coleções principais:**
+## **NoSQL Database (MongoDB)**
+### **Main Collections:**
 
-1. **timeline_posts** (Posts da Resenha)
+1. **timeline_posts** (Resenha Posts)
    ```json
    {
      "id": "uuid",
-     "user_id": "id do usuário",
-     "conteudo": "Texto do post",
-     "midia": ["URL da imagem ou vídeo"],
-     "reacoes": {
-       "gostei": ["id_user1", "id_user2"],
-       "monstro": ["id_user3"],
-       "joga_muito": ["id_user4"],
-       "golaço": ["id_user5"],
-       "tirou_onda": ["id_user6"]
+     "user_id": "user id",
+     "content": "Post text",
+     "media": ["URL of image or video"],
+     "reactions": {
+       "like": ["id_user1", "id_user2"],
+       "monster": ["id_user3"],
+       "plays_great": ["id_user4"],
+       "amazing_goal": ["id_user5"],
+       "styled_on": ["id_user6"]
      },
-     "comentarios": [
+     "comments": [
        {
-         "user_id": "id do usuário",
-         "conteudo": "Comentário",
-         "data_comentario": "timestamp"
+         "user_id": "user id",
+         "content": "Comment text",
+         "comment_date": "timestamp"
        }
      ],
-     "data_postagem": "timestamp"
+     "post_date": "timestamp"
    }
    ```
 
-2. **polls** (Enquetes)
+2. **polls** (Polls)
    ```json
    {
      "id": "uuid",
-     "user_id": "id do usuário que criou",
-     "pergunta": "Qual time vai ganhar?",
-     "opcoes": [
-       {"opcao": "Time A", "votos": 10},
-       {"opcao": "Time B", "votos": 5}
+     "user_id": "user id of creator",
+     "question": "Which team will win?",
+     "options": [
+       {"option": "Team A", "votes": 10},
+       {"option": "Team B", "votes": 5}
      ],
-     "encerramento": "timestamp"
+     "expiration": "timestamp"
    }
    ```
 
-3. **notifications** (Notificações)
+3. **notifications** (Notifications)
    ```json
    {
      "id": "uuid",
-     "user_id": "id do usuário",
-     "tipo": "like, comentário, novo jogo",
-     "referencia": "id do post/jogo",
-     "data": "timestamp",
-     "lida": false
+     "user_id": "user id",
+     "type": "like, comment, new game",
+     "reference": "id of post/game",
+     "date": "timestamp",
+     "read": false
    }
    ```
 
-4. **user_activity** (Atividade dos Usuários)
+4. **user_activity** (User Activity)
    ```json
    {
      "id": "uuid",
-     "user_id": "id do usuário",
-     "tipo_atividade": "postagem, comentário, reação",
-     "referencia": "id do post/comentário",
-     "data_atividade": "timestamp"
+     "user_id": "user id",
+     "activity_type": "post, comment, reaction",
+     "reference": "id of post/comment",
+     "activity_date": "timestamp"
    }
    ```
 
 ---
 
-O banco suporta:
-- **Escalação de jogadores para partidas específicas**
-- **Usuários definindo um time favorito**
-- **Opção para usuários se cadastrarem como atletas**
-- **Armazenamento da data de nascimento dos usuários**
-- **Integração entre estatísticas e escalação de partidas**
-- **Armazenamento de estatísticas gerais de cada time na partida de forma separada, melhorando organização e eficiência**
-- **Ranking de jogadores com gols, assistências e cartões**
-- **Tabela de classificação de times, armazenando pontuação e desempenho**
-- **Métricas de engajamento da Resenha, incluindo menções, usuários mais ativos e reações personalizadas**
+The database supports:
+- **Player lineup tracking for matches**
+- **Users selecting a favorite team**
+- **Option for users to register as athletes**
+- **Storage of users' birthdates**
+- **Integration between match statistics and team lineups**
+- **Storage of general statistics per team in each match for better organization**
+- **Player rankings with goals, assists, and cards**
+- **Team standings storing team performance metrics**
+- **Resenha engagement metrics, including mentions, top users, and customized reactions**
 
