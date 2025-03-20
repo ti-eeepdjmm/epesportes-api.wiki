@@ -106,18 +106,24 @@
 
 ## **Banco NoSQL (MongoDB)**
 ### **Coleções principais:**
+
 1. **timeline_posts** (Posts da Resenha)
    ```json
    {
      "id": "uuid",
      "user_id": "id do usuário",
      "conteudo": "Texto do post",
-     "mídia": ["URL da imagem ou vídeo"],
-     "likes": ["id_user1", "id_user2"],
+     "midia": ["URL da imagem ou vídeo"],
+     "reacoes": {
+       "curtir": ["id_user1", "id_user2"],
+       "aplaudir": ["id_user3"],
+       "gostei": ["id_user4"]
+     },
      "comentarios": [
        {
          "user_id": "id do usuário",
-         "conteudo": "Comentário"
+         "conteudo": "Comentário",
+         "data_comentario": "timestamp"
        }
      ],
      "data_postagem": "timestamp"
@@ -150,6 +156,17 @@
    }
    ```
 
+4. **user_activity** (Atividade dos Usuários)
+   ```json
+   {
+     "id": "uuid",
+     "user_id": "id do usuário",
+     "tipo_atividade": "postagem, comentário, reação",
+     "referencia": "id do post/comentário",
+     "data_atividade": "timestamp"
+   }
+   ```
+
 ---
 
 O banco suporta:
@@ -161,7 +178,5 @@ O banco suporta:
 - **Armazenamento de estatísticas gerais de cada time na partida de forma separada, melhorando organização e eficiência**
 - **Ranking de jogadores com gols, assistências e cartões**
 - **Tabela de classificação de times, armazenando pontuação e desempenho**
-- **Métricas de engajamento da Resenha, incluindo menções, usuários mais ativos e vídeos mais visualizados**
-
-
+- **Métricas de engajamento da Resenha, incluindo menções, usuários mais ativos e reações personalizadas**
 
